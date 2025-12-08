@@ -1,70 +1,262 @@
 import { motion } from 'framer-motion';
 import { projects } from '../data/projects';
 import { Link } from 'react-router-dom';
+import { FiArrowRight } from 'react-icons/fi';
 
 const ProjectsOverview = () => {
+  const feelings = projects.find(p => p.id === 'feelings');
+  const cumin = projects.find(p => p.id === 'cumin');
+  const lawaware = projects.find(p => p.id === 'lawaware');
+
   return (
-    <section id="projects" className="py-20 scroll-mt-20 bg-gray-900/50 ">
-    
-    <div className='ml-16 mr-16'>
-      <div className="container mx-auto px-6">
-        <motion.h2
+    <section id="projects" className="relative py-32 px-6 bg-gradient-to-b from-[#121212] to-[#0a0a0a] scroll-mt-20">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 pattern-dots opacity-10"></div>
+      
+      <div className="container mx-auto max-w-7xl relative z-10">
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-bold text-center mb-16 gradient-text"
+          className="text-center mb-16"
         >
-          My Projects
-        </motion.h2>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">
+            Selected Work
+          </h2>
+          <p className="text-[#808080] text-lg max-w-2xl mx-auto">
+            Deep builds that solve real problems. Not toys, not demos — production systems.
+          </p>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -5 }}
-              className="group relative overflow-hidden rounded-2xl bg-gray-800 border border-gray-700"
-            >
-              <Link to={`/projects/${project.id}`}>
-                <div className="h-48 overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
+        {/* 12-Column Grid Layout */}
+        <div className="grid grid-cols-12 gap-8">
+          {/* FEELINGS - Flagship Full Width Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="col-span-12 group"
+          >
+            <Link to={`/projects/${feelings.id}`}>
+              <motion.div 
+                whileHover={{ y: -4 }}
+                className="p-8 md:p-12 rounded-2xl bg-[#0a0a0a]/50 backdrop-blur-sm hover:bg-[#0a0a0a]/70 transition-all duration-300 min-h-[500px]"
+              >
+                <div className="grid md:grid-cols-2 gap-12 items-center">
+                  {/* Left: Desktop UI Mock */}
+                  <div className="space-y-6">
+                    <div>
+                      <span className="text-[#808080] text-sm uppercase tracking-wide">Flagship Project</span>
+                      <h3 className="text-4xl md:text-5xl font-bold text-[#e8e8e8] mb-2 leading-[1.2] pb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-cyan-500 transition-all">
+                        {feelings.title}
+                      </h3>
+                      <p className="text-lg text-[#4a9eff] mb-4">{feelings.subtitle}</p>
+                    </div>
+
+                    <p className="text-[#b0b0b0] text-base leading-relaxed">
+                      {feelings.shortDescription}
+                    </p>
+
+                    {/* Hard Metrics - Monospace */}
+                    <div className="grid grid-cols-3 gap-4">
+                      {feelings.keyInsights.map((insight, idx) => (
+                        <motion.div
+                          key={idx}
+                          whileHover={{ y: -2 }}
+                          className="glass p-4 rounded-lg border border-[#ffffff08]"
+                        >
+                          <div className="font-mono text-2xl font-bold text-[#4a9eff] mb-1">
+                            {insight.metric}
+                          </div>
+                          <div className="text-xs text-[#808080] uppercase tracking-wide">
+                            {insight.description}
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+
+                    {/* CTA Buttons */}
+                    <div className="flex flex-wrap gap-3 pt-4">
+                      {feelings.ctas.map((cta, idx) => (
+                        <motion.button
+                          key={idx}
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
+                          className="px-4 py-2 bg-[#1a1a1a] hover:bg-[#4a9eff]/10 border border-[#4a9eff]/30 hover:border-[#4a9eff] rounded-lg text-sm text-[#4a9eff] transition-all duration-300"
+                        >
+                          {cta.label}
+                        </motion.button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Right: Mobile UI Mock */}
+                  <div className="flex justify-center items-center">
+                    <motion.div
+                      whileHover={{ scale: 1.05, filter: "contrast(1.1) brightness(1.1)" }}
+                      transition={{ duration: 0.3 }}
+                      className="relative"
+                    >
+                      <img
+                        src={feelings.image}
+                        alt={feelings.title}
+                        className="w-64 h-auto rounded-2xl shadow-2xl shadow-blue-900/30 border border-[#ffffff08]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#4a9eff]/10 via-transparent to-transparent rounded-2xl"></div>
+                    </motion.div>
+                  </div>
                 </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                  <p className="text-gray-300 mb-4">{project.shortDescription}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.techStack.slice(0, 3).map((tech) => (
-                      <span key={tech} className="px-3 py-1 bg-gray-700 rounded-full text-sm">
-                        {tech}
+              </motion.div>
+            </Link>
+          </motion.div>
+
+          {/* CUMIN DASHBOARD - Half Width */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            viewport={{ once: true }}
+            className="col-span-12 md:col-span-6 group"
+          >
+            <Link to={`/projects/${cumin.id}`}>
+              <motion.div
+                whileHover={{ y: -4 }}
+                className="card flex flex-col overflow-hidden group-hover:border-[#4a9eff]/30 transition-all duration-300 h-full min-h-[500px]"
+              >
+                {/* Project Image */}
+                <div className="relative h-56 overflow-hidden rounded-lg mb-6 bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a]">
+                  <motion.img
+                    whileHover={{ scale: 1.1, filter: "brightness(1.1)" }}
+                    transition={{ duration: 0.5 }}
+                    src={cumin.image}
+                    alt={cumin.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent"></div>
+                </div>
+                
+                {/* Content */}
+                <div className="flex-1 flex flex-col">
+                  <span className="text-[#808080] text-xs uppercase tracking-wide mb-2">{cumin.category}</span>
+                  <h3 className="text-3xl font-bold text-[#e8e8e8] mb-1 group-hover:text-[#4a9eff] transition-colors">
+                    {cumin.title}
+                  </h3>
+                  <p className="text-sm text-[#3d9991] mb-4">{cumin.subtitle}</p>
+                  
+                  <p className="text-[#b0b0b0] mb-6 text-sm leading-relaxed">
+                    {cumin.shortDescription}
+                  </p>
+                  
+                  {/* Badges */}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {cumin.keyInsights.map((badge, idx) => (
+                      <span 
+                        key={idx} 
+                        className="px-3 py-1.5 glass rounded-full text-xs font-mono text-[#3d9991] border border-[#3d9991]/20"
+                      >
+                        {badge.metric}: {badge.description}
                       </span>
                     ))}
                   </div>
-                  <div className="text-purple-400 font-medium flex items-center gap-2">
-                    View Project
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
+                  
+                  {/* CTAs */}
+                  <div className="flex gap-3 mt-auto">
+                    {cumin.ctas.map((cta, idx) => (
+                      <span
+                        key={idx}
+                        className="text-sm text-[#4a9eff] group-hover:text-[#60b0ff] flex items-center gap-1 transition-colors"
+                      >
+                        {cta.label} <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+                      </span>
+                    ))}
                   </div>
                 </div>
-              </Link>
-            </motion.div>
-          ))}
+              </motion.div>
+            </Link>
+          </motion.div>
+
+          {/* LAWAWARE - Half Width */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="col-span-12 md:col-span-6 group"
+          >
+            <Link to={`/projects/${lawaware.id}`}>
+              <motion.div
+                whileHover={{ y: -4 }}
+                className="card flex flex-col overflow-hidden group-hover:border-[#4a9eff]/30 transition-all duration-300 h-full min-h-[500px]"
+              >
+                {/* Project Image */}
+                <div className="relative h-56 overflow-hidden rounded-lg mb-6 bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a]">
+                  <motion.img
+                    whileHover={{ scale: 1.1, filter: "brightness(1.1)" }}
+                    transition={{ duration: 0.5 }}
+                    src={lawaware.image}
+                    alt={lawaware.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent"></div>
+                </div>
+                
+                {/* Content */}
+                <div className="flex-1 flex flex-col">
+                  <span className="text-[#808080] text-xs uppercase tracking-wide mb-2">{lawaware.category}</span>
+                  <h3 className="text-3xl font-bold text-[#e8e8e8] mb-1 group-hover:text-[#4a9eff] transition-colors">
+                    {lawaware.title}
+                  </h3>
+                  <p className="text-sm text-[#d4af37] mb-4">{lawaware.subtitle}</p>
+                  
+                  <p className="text-[#b0b0b0] mb-6 text-sm leading-relaxed">
+                    {lawaware.shortDescription}
+                  </p>
+                  
+                  {/* Highlights */}
+                  <div className="space-y-2 mb-6">
+                    {lawaware.keyInsights.map((highlight, idx) => (
+                      <div 
+                        key={idx}
+                        className="flex items-center gap-2 text-xs"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#d4af37]"></span>
+                        <span className="font-mono text-[#d4af37]">{highlight.metric}</span>
+                        <span className="text-[#808080]">— {highlight.description}</span>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  {/* CTAs */}
+                  <div className="flex gap-3 mt-auto">
+                    {lawaware.ctas.map((cta, idx) => (
+                      <span
+                        key={idx}
+                        className="text-sm text-[#4a9eff] group-hover:text-[#60b0ff] flex items-center gap-1 transition-colors"
+                      >
+                        {cta.label} <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </Link>
+          </motion.div>
         </div>
-      </div>
+
+        {/* Bottom Note */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          viewport={{ once: true }}
+          className="mt-16 text-center"
+        >
+          <p className="text-[#808080] italic">
+            Each project includes architecture diagrams, system design decisions, and what I'd improve.
+          </p>
+        </motion.div>
       </div>
     </section>
   );
