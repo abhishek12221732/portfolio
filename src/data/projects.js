@@ -1,3 +1,7 @@
+import feelingsImg from '../assets/images/feelings.png';
+import cuminImg from '../assets/images/cumin.png';
+import lawawareImg from '/images/lawaware.jpg';
+
 export const projects = [
   {
     id: 'feelings',
@@ -92,7 +96,7 @@ export const projects = [
     outcome: 'Shipped a production-grade app with 30+ features, passed Google Play Store verification, and deployed as both mobile app and PWA. Operated a live system with real users.',
     githubLink: 'https://github.com/abhishek12221732/connect-public',
     liveLink: 'https://play.google.com/store/apps/details?id=com.feelings.app',
-    image: '/src/assets/images/feelings.png',
+    image: feelingsImg,
     
     details: [
       'Hybrid media chat with text, voice (waveforms), and images',
@@ -185,7 +189,7 @@ export const projects = [
     outcome: 'Successfully deployed a production-ready project management platform supporting 100+ concurrent users with comprehensive RBAC and analytics.',
     githubLink: 'https://github.com/abhishek12221732/cumin-dashboard',
     liveLink: 'https://flask-frontend-ge56.onrender.com/',
-    image: '/src/assets/images/cumin.png',
+    image: cuminImg,
     
     details: [
       'Built secure REST APIs with JWT authentication',
@@ -279,7 +283,7 @@ export const projects = [
     outcome: 'Won 1st Runner-Up at Microsoft Codestorm Hackathon. Built with React + Node + AI, beating 100+ teams. Achieved 40% higher engagement and 60% faster access to legal information.',
     githubLink: 'https://github.com/abhishek12221732/law-aware',
     liveLink: 'https://law-aware-frontend.onrender.com/',
-    image: '/images/lawaware.jpg',
+    image: lawawareImg,
     
     details: [
       'Built AI-powered legal Q&A system',
