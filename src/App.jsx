@@ -5,6 +5,9 @@ import './App.css';
 import HomePage from './components/HomePage';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import ProjectDetail from './pages/ProjectDetail';
+import Lab from './components/Lab';
+
+import Timeline from './components/Timeline';
 
 
 function App() {
@@ -13,6 +16,9 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/projects/:id" element={<ProjectDetail />} />
+        <Route path="/lab" element={<Lab />} />
+        
+        <Route path="/timeline" element={<Timeline />} />
       </Routes>
     </Router>
   );
