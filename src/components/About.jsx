@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { FiCode, FiLock, FiLayers, FiTrendingUp } from 'react-icons/fi';
+import hazelnutLogo from '../assets/images/hazelnut.png';
 
 const About = () => {
   const philosophies = [
