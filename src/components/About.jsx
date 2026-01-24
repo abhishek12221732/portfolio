@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { FiCode, FiLock, FiLayers, FiTrendingUp } from 'react-icons/fi';
+import hazelnutLogo from '../assets/images/hazelnut.png';
 
 const About = () => {
   const philosophies = [
@@ -80,7 +81,7 @@ const About = () => {
               <div className="flex flex-col items-center gap-3">
                 {/* Logo */}
                 <img 
-                  src="/src/assets/images/hazelnut.png" 
+                  src={hazelnutLogo} 
                   alt="Team Hazelnut" 
                   className="w-16 h-16 rounded-full glass p-2"
                 />
