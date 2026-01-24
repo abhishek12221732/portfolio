@@ -5,8 +5,8 @@ import { FiArrowRight } from 'react-icons/fi';
 
 const ProjectsOverview = () => {
   const feelings = projects.find(p => p.id === 'feelings');
+  const founder = projects.find(p => p.id === 'founder-dashboard');
   const cumin = projects.find(p => p.id === 'cumin');
-  const lawaware = projects.find(p => p.id === 'lawaware');
 
   return (
     <section id="projects" className="relative py-32 px-6 bg-gradient-to-b from-[#121212] to-[#0a0a0a] scroll-mt-20">
@@ -112,11 +112,76 @@ const ProjectsOverview = () => {
             </Link>
           </motion.div>
 
-          {/* CUMIN DASHBOARD - Half Width */}
+          {/* FOUNDER DASHBOARD - Half Width (Position 2) */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
+            viewport={{ once: true }}
+            className="col-span-12 md:col-span-6 group"
+          >
+            <Link to={`/projects/${founder.id}`}>
+              <motion.div
+                whileHover={{ y: -4 }}
+                className="card flex flex-col overflow-hidden group-hover:border-[#4a9eff]/30 transition-all duration-300 h-full min-h-[500px]"
+              >
+                {/* Project Image */}
+                <div className="relative h-56 overflow-hidden rounded-lg mb-6 bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a]">
+                  <motion.img
+                    whileHover={{ scale: 1.1, filter: "brightness(1.1)" }}
+                    transition={{ duration: 0.5 }}
+                    src={founder.image}
+                    alt={founder.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent"></div>
+                </div>
+                
+                {/* Content */}
+                <div className="flex-1 flex flex-col">
+                  <span className="text-[#808080] text-xs uppercase tracking-wide mb-2">{founder.category}</span>
+                  <h3 className="text-3xl font-bold text-[#e8e8e8] mb-1 group-hover:text-[#4a9eff] transition-colors">
+                    {founder.title}
+                  </h3>
+                  <p className="text-sm text-[#3d9991] mb-4">{founder.subtitle}</p>
+                  
+                  <p className="text-[#b0b0b0] mb-6 text-sm leading-relaxed">
+                    {founder.shortDescription}
+                  </p>
+                  
+                  {/* Badges */}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {founder.keyInsights.map((badge, idx) => (
+                      <span 
+                        key={idx} 
+                        className="px-3 py-1.5 glass rounded-full text-xs font-mono text-[#3d9991] border border-[#3d9991]/20"
+                      >
+                        {badge.metric}: {badge.description}
+                      </span>
+                    ))}
+                  </div>
+                  
+                  {/* CTAs */}
+                  <div className="flex gap-3 mt-auto">
+                    {founder.ctas.map((cta, idx) => (
+                      <span
+                        key={idx}
+                        className="text-sm text-[#4a9eff] group-hover:text-[#60b0ff] flex items-center gap-1 transition-colors"
+                      >
+                        {cta.label} <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </Link>
+          </motion.div>
+
+          {/* CUMIN DASHBOARD - Half Width (Position 3) */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
             className="col-span-12 md:col-span-6 group"
           >
@@ -143,80 +208,15 @@ const ProjectsOverview = () => {
                   <h3 className="text-3xl font-bold text-[#e8e8e8] mb-1 group-hover:text-[#4a9eff] transition-colors">
                     {cumin.title}
                   </h3>
-                  <p className="text-sm text-[#3d9991] mb-4">{cumin.subtitle}</p>
+                  <p className="text-sm text-[#d4af37] mb-4">{cumin.subtitle}</p>
                   
                   <p className="text-[#b0b0b0] mb-6 text-sm leading-relaxed">
                     {cumin.shortDescription}
                   </p>
                   
-                  {/* Badges */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {cumin.keyInsights.map((badge, idx) => (
-                      <span 
-                        key={idx} 
-                        className="px-3 py-1.5 glass rounded-full text-xs font-mono text-[#3d9991] border border-[#3d9991]/20"
-                      >
-                        {badge.metric}: {badge.description}
-                      </span>
-                    ))}
-                  </div>
-                  
-                  {/* CTAs */}
-                  <div className="flex gap-3 mt-auto">
-                    {cumin.ctas.map((cta, idx) => (
-                      <span
-                        key={idx}
-                        className="text-sm text-[#4a9eff] group-hover:text-[#60b0ff] flex items-center gap-1 transition-colors"
-                      >
-                        {cta.label} <FiArrowRight className="transition-transform group-hover:translate-x-1" />
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            </Link>
-          </motion.div>
-
-          {/* LAWAWARE - Half Width */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="col-span-12 md:col-span-6 group"
-          >
-            <Link to={`/projects/${lawaware.id}`}>
-              <motion.div
-                whileHover={{ y: -4 }}
-                className="card flex flex-col overflow-hidden group-hover:border-[#4a9eff]/30 transition-all duration-300 h-full min-h-[500px]"
-              >
-                {/* Project Image */}
-                <div className="relative h-56 overflow-hidden rounded-lg mb-6 bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a]">
-                  <motion.img
-                    whileHover={{ scale: 1.1, filter: "brightness(1.1)" }}
-                    transition={{ duration: 0.5 }}
-                    src={lawaware.image}
-                    alt={lawaware.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent"></div>
-                </div>
-                
-                {/* Content */}
-                <div className="flex-1 flex flex-col">
-                  <span className="text-[#808080] text-xs uppercase tracking-wide mb-2">{lawaware.category}</span>
-                  <h3 className="text-3xl font-bold text-[#e8e8e8] mb-1 group-hover:text-[#4a9eff] transition-colors">
-                    {lawaware.title}
-                  </h3>
-                  <p className="text-sm text-[#d4af37] mb-4">{lawaware.subtitle}</p>
-                  
-                  <p className="text-[#b0b0b0] mb-6 text-sm leading-relaxed">
-                    {lawaware.shortDescription}
-                  </p>
-                  
                   {/* Highlights */}
                   <div className="space-y-2 mb-6">
-                    {lawaware.keyInsights.map((highlight, idx) => (
+                    {cumin.keyInsights.map((highlight, idx) => (
                       <div 
                         key={idx}
                         className="flex items-center gap-2 text-xs"
@@ -230,7 +230,7 @@ const ProjectsOverview = () => {
                   
                   {/* CTAs */}
                   <div className="flex gap-3 mt-auto">
-                    {lawaware.ctas.map((cta, idx) => (
+                    {cumin.ctas.map((cta, idx) => (
                       <span
                         key={idx}
                         className="text-sm text-[#4a9eff] group-hover:text-[#60b0ff] flex items-center gap-1 transition-colors"

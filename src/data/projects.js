@@ -1,6 +1,6 @@
 import feelingsImg from '../assets/images/feelings.png';
 import cuminImg from '../assets/images/cumin.png';
-import lawawareImg from '/images/lawaware.jpg';
+import founderImg from '../assets/images/founder.png';
 
 export const projects = [
   {
@@ -109,6 +109,94 @@ export const projects = [
   },
 
   {
+    id: 'founder-dashboard',
+    title: 'Founder Dashboard',
+    subtitle: 'MVP Asset / Business OS',
+    shortDescription: 'A production-ready internal tooling framework. Deployable in minutes, not months.',
+    category: 'Internal Tooling',
+    
+    problem: 'Most internal tools are spaghetti code built in a weekend, lacking security, reliability, and scalability.',
+    solution: 'Built an Execution Asset designed for speed, security, and reliability using the modern standard stack (React, TypeScript, Supabase).',
+    
+    systemDesign: {
+      approach: 'Modular "Cookie-cutter" architecture enabling rapid addition of new modules (e.g., Inventory, CRM) with built-in RBAC and audit logging.',
+      keyDecisions: [
+        'Used Supabase for backend-as-a-service to accelerate development',
+        'Implemented Native Role-Based Access Control (RBAC) securely at the database level',
+        'Chosen Shadcn/UI for professional, accessible, and customizable components',
+        'Integrated Zod for robust form validation and type safety'
+      ],
+      challenges: [
+        'Designing a flexible architecture that accommodates various internal tooling needs',
+        'Ensuring secure access control with different user roles (Admin vs. Viewer)',
+        'Handling large datasets with high-performance data tables and server-side pagination'
+      ]
+    },
+    
+    architecture: {
+      diagram: '/architecture/founder-architecture.png', // Placeholder or use generic
+      components: [
+        'React 18 + Vite - Frontend framework',
+        'Supabase - Backend/DB (PostgreSQL + Auth + Realtime)',
+        'React Query - State management and data fetching',
+        'React Hook Form + Zod - Form handling and validation',
+        'Recharts - Data visualization'
+      ]
+    },
+    
+    techStack: ['React 18', 'Vite', 'TypeScript', 'Tailwind CSS', 'Shadcn/UI', 'Supabase', 'React Query', 'Zod', 'Recharts'],
+    
+    performance: {
+      deployment: 'Vercel + Supabase',
+      buildSpeed: 'Blazing fast (Vite)',
+      auditLog: 'Automatic tracking of all actions'
+    },
+    
+    keyInsights: [
+      { metric: '10min', description: 'New module setup' },
+      { metric: 'RBAC', description: 'Built-in security' },
+      { metric: 'Audit', description: 'Full activity log' }
+    ],
+    
+    ctas: [
+      { label: 'View Live App', action: 'live-app' },
+      // { label: 'Watch Walkthrough', action: 'video-demo' } // Optional if we had a video link field that supports external
+    ],
+    
+    demoVideo: 'https://drive.google.com/file/d/1ogNKcLbILLnSgZXlJdWDXTU7Vy3NmiZd/view?usp=sharing', // This might need untangling if the component expects a local path. I will use the string.
+    screenshots: [
+       // derived from hero or we can use placeholders if needed, but user didn't verify screenshots folder
+    ],
+    
+    improvements: [
+      'Add more pre-built modules for common business use cases',
+      'Enhance mobile responsiveness for field operations',
+      'Integrate AI for automated insights from data',
+      'Add webhook support for external integrations'
+    ],
+    
+    designDecisions: [
+      'Drawer management system for editing records without context switching',
+      'High-performance data tables with instant search and server-side pagination',
+      'Real-time analytics dashboard for immediate business visibility',
+      'Audit log "Black Box" for accountability and security'
+    ],
+    
+    outcome: 'Created a business operating system that serves as a high-quality starting point for internal tools, ensuring security and speed.',
+    githubLink: 'https://github.com/abhishek12221732/founder-dashboard',
+    liveLink: 'https://founder-dashboard-phi.vercel.app/',
+    image: founderImg,
+    
+    details: [
+      'Secure Authentication & RBAC (Admin vs. Viewer)',
+      'High-Performance Data Tables with Server-Side Pagination',
+      'Professional Drawer Management System with Zod Validation',
+      'Real-Time Analytics with Recharts',
+      'Comprehensive Audit & Activity Log'
+    ]
+  },
+
+  {
     id: 'cumin',
     title: 'Cumin Dashboard',
     subtitle: 'Multi-Tenant RBAC System',
@@ -197,99 +285,6 @@ export const projects = [
       'Developed responsive dashboards with React and Vite',
       'Real-time notifications and task management',
       'Production deployment on Render'
-    ]
-  },
-  
-  {
-    id: 'lawaware',
-    title: 'LawAware',
-    subtitle: 'AI-Powered Legal Education',
-    shortDescription: 'Legal education platform with AI-guided access to rights, built for speed, clarity, and scale.',
-    category: 'Social Impact + AI',
-    
-    problem: 'Legal knowledge is inaccessible to most people, leading to exploitation and lack of awareness about fundamental rights.',
-    solution: 'Created an interactive platform with AI-powered Q&A, case studies, and community forums to democratize legal education.',
-    
-    systemDesign: {
-      approach: 'MERN stack with NLP-powered chatbot. Designed for real-time interactions and scalable content delivery.',
-      keyDecisions: [
-        'Used MongoDB for flexible legal content schema',
-        'Implemented WebSocket for real-time forum updates',
-        'Built custom NLP pipeline for legal query understanding',
-        'Cached frequently asked questions to reduce AI inference costs'
-      ],
-      challenges: [
-        'Training NLP model on legal terminology',
-        'Ensuring accurate legal information (liability concerns)',
-        'Moderating community-generated content'
-      ]
-    },
-    
-    architecture: {
-      diagram: '/architecture/lawaware-architecture.png',
-      components: [
-        'React Frontend - Interactive UI with real-time updates',
-        'Node.js/Express Backend - API and business logic',
-        'MongoDB - Legal content and user data',
-        'NLP Service - Legal query processing',
-        'WebSocket Server - Real-time forum communication'
-      ]
-    },
-    
-    techStack: ['React', 'Node.js', 'MongoDB', 'Express', 'NLP', 'Tailwind CSS', 'Socket.io'],
-    
-    performance: {
-      responseTime: '< 1s',
-      chatbotAccuracy: '85%',
-      contentArticles: '500+',
-      engagement: '40% increase'
-    },
-    
-    keyInsights: [
-      { metric: '1st Runner-Up', description: 'Microsoft Codestorm' },
-      { metric: '40%', description: 'Engagement boost' },
-      { metric: '91%', description: 'AI accuracy' }
-    ],
-    highlights: [
-      'Hackathon Win: 1st Runner-Up at Microsoft Codestorm',
-      'Engagement Boost: 40% increase in user participation',
-      'AI Integration: 91% chatbot accuracy on legal queries'
-    ],
-    ctas: [
-      { label: 'See AI Flow', action: 'ai-flow' },
-      { label: 'View Hackathon Case', action: 'hackathon' }
-    ],
-    
-    demoVideo: '/demos/lawaware-demo.mp4',
-    screenshots: [
-      '/screenshots/lawaware-1.png',
-      '/screenshots/lawaware-2.png'
-    ],
-    
-    improvements: [
-      'Add multi-language support for regional languages',
-      'Implement AI-powered case law search',
-      'Build mobile app for better accessibility',
-      'Partner with legal professionals for verified content'
-    ],
-    
-    designDecisions: [
-      'Simple language to make legal concepts approachable',
-      'Interactive case studies with branching scenarios',
-      'Gamification to encourage learning',
-      'Community-driven content moderation'
-    ],
-    
-    outcome: 'Won 1st Runner-Up at Microsoft Codestorm Hackathon. Built with React + Node + AI, beating 100+ teams. Achieved 40% higher engagement and 60% faster access to legal information.',
-    githubLink: 'https://github.com/abhishek12221732/law-aware',
-    liveLink: 'https://law-aware-frontend.onrender.com/',
-    image: lawawareImg,
-    
-    details: [
-      'Built AI-powered legal Q&A system',
-      'Created interactive case study modules',
-      'Developed community discussion forums',
-      '1st Runner-Up at Microsoft Codestorm Hackathon'
     ]
   }
 ];
