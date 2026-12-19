@@ -1,262 +1,162 @@
-import { motion } from 'framer-motion';
-import { projects } from '../data/projects';
+import { motion as Motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FiArrowRight } from 'react-icons/fi';
+import { FiArrowUpRight, FiGithub, FiArrowRight } from 'react-icons/fi';
+import { projects } from '../data/projects';
 
 const ProjectsOverview = () => {
-  const feelings = projects.find(p => p.id === 'feelings');
-  const founder = projects.find(p => p.id === 'founder-dashboard');
-  const cumin = projects.find(p => p.id === 'cumin');
-
   return (
-    <section id="projects" className="relative py-32 px-6 bg-gradient-to-b from-[#121212] to-[#0a0a0a] scroll-mt-20">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 pattern-dots opacity-10"></div>
-      
-      <div className="container mx-auto max-w-7xl relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">
-            Selected Work
-          </h2>
-          <p className="text-[#808080] text-lg max-w-2xl mx-auto">
-            Deep builds that solve real problems. Not toys, not demos — production systems.
-          </p>
-        </motion.div>
-
-        {/* 12-Column Grid Layout */}
-        <div className="grid grid-cols-12 gap-8">
-          {/* FEELINGS - Flagship Full Width Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="col-span-12 group"
+    <section id="projects" className="py-24 px-6 border-t border-white/[0.06] scroll-mt-24">
+      <div className="max-w-5xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+          <div>
+            <p className="section-kicker mb-3">Selected Work</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-zinc-100 tracking-tight">
+              Built, shipped, and operated in production.
+            </h2>
+            <p className="text-zinc-400 mt-3 max-w-2xl text-base leading-relaxed">
+              Consumer mobile apps with 10,000+ Play Store installs alongside full-stack SaaS and RBAC platforms.
+            </p>
+          </div>
+          <a
+            href="https://github.com/abhishek12221732"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white transition-colors shrink-0"
           >
-            <Link to={`/projects/${feelings.id}`}>
-              <motion.div 
-                whileHover={{ y: -4 }}
-                className="p-8 md:p-12 rounded-2xl bg-[#0a0a0a]/50 backdrop-blur-sm hover:bg-[#0a0a0a]/70 transition-all duration-300 min-h-[500px]"
-              >
-                <div className="grid md:grid-cols-2 gap-12 items-center">
-                  {/* Left: Desktop UI Mock */}
-                  <div className="space-y-6">
-                    <div>
-                      <span className="text-[#808080] text-sm uppercase tracking-wide">Flagship Project</span>
-                      <h3 className="text-4xl md:text-5xl font-bold text-[#e8e8e8] mb-2 leading-[1.2] pb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-cyan-500 transition-all">
-                        {feelings.title}
-                      </h3>
-                      <p className="text-lg text-[#4a9eff] mb-4">{feelings.subtitle}</p>
-                    </div>
-
-                    <p className="text-[#b0b0b0] text-base leading-relaxed">
-                      {feelings.shortDescription}
-                    </p>
-
-                    {/* Hard Metrics - Monospace */}
-                    <div className="grid grid-cols-3 gap-4">
-                      {feelings.keyInsights.map((insight, idx) => (
-                        <motion.div
-                          key={idx}
-                          whileHover={{ y: -2 }}
-                          className="glass p-4 rounded-lg border border-[#ffffff08]"
-                        >
-                          <div className="font-mono text-2xl font-bold text-[#4a9eff] mb-1">
-                            {insight.metric}
-                          </div>
-                          <div className="text-xs text-[#808080] uppercase tracking-wide">
-                            {insight.description}
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
-
-                    {/* CTA Buttons */}
-                    <div className="flex flex-wrap gap-3 pt-4">
-                      {feelings.ctas.map((cta, idx) => (
-                        <motion.button
-                          key={idx}
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          className="px-4 py-2 bg-[#1a1a1a] hover:bg-[#4a9eff]/10 border border-[#4a9eff]/30 hover:border-[#4a9eff] rounded-lg text-sm text-[#4a9eff] transition-all duration-300"
-                        >
-                          {cta.label}
-                        </motion.button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Right: Mobile UI Mock */}
-                  <div className="flex justify-center items-center">
-                    <motion.div
-                      whileHover={{ scale: 1.05, filter: "contrast(1.1) brightness(1.1)" }}
-                      transition={{ duration: 0.3 }}
-                      className="relative"
-                    >
-                      <img
-                        src={feelings.image}
-                        alt={feelings.title}
-                        className="w-64 h-auto rounded-2xl shadow-2xl shadow-blue-900/30 border border-[#ffffff08]"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#4a9eff]/10 via-transparent to-transparent rounded-2xl"></div>
-                    </motion.div>
-                  </div>
-                </div>
-              </motion.div>
-            </Link>
-          </motion.div>
-
-          {/* FOUNDER DASHBOARD - Half Width (Position 2) */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true }}
-            className="col-span-12 md:col-span-6 group"
-          >
-            <Link to={`/projects/${founder.id}`}>
-              <motion.div
-                whileHover={{ y: -4 }}
-                className="card flex flex-col overflow-hidden group-hover:border-[#4a9eff]/30 transition-all duration-300 h-full min-h-[500px]"
-              >
-                {/* Project Image */}
-                <div className="relative h-56 overflow-hidden rounded-lg mb-6 bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a]">
-                  <motion.img
-                    whileHover={{ scale: 1.1, filter: "brightness(1.1)" }}
-                    transition={{ duration: 0.5 }}
-                    src={founder.image}
-                    alt={founder.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent"></div>
-                </div>
-                
-                {/* Content */}
-                <div className="flex-1 flex flex-col">
-                  <span className="text-[#808080] text-xs uppercase tracking-wide mb-2">{founder.category}</span>
-                  <h3 className="text-3xl font-bold text-[#e8e8e8] mb-1 group-hover:text-[#4a9eff] transition-colors">
-                    {founder.title}
-                  </h3>
-                  <p className="text-sm text-[#3d9991] mb-4">{founder.subtitle}</p>
-                  
-                  <p className="text-[#b0b0b0] mb-6 text-sm leading-relaxed">
-                    {founder.shortDescription}
-                  </p>
-                  
-                  {/* Badges */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {founder.keyInsights.map((badge, idx) => (
-                      <span 
-                        key={idx} 
-                        className="px-3 py-1.5 glass rounded-full text-xs font-mono text-[#3d9991] border border-[#3d9991]/20"
-                      >
-                        {badge.metric}: {badge.description}
-                      </span>
-                    ))}
-                  </div>
-                  
-                  {/* CTAs */}
-                  <div className="flex gap-3 mt-auto">
-                    {founder.ctas.map((cta, idx) => (
-                      <span
-                        key={idx}
-                        className="text-sm text-[#4a9eff] group-hover:text-[#60b0ff] flex items-center gap-1 transition-colors"
-                      >
-                        {cta.label} <FiArrowRight className="transition-transform group-hover:translate-x-1" />
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            </Link>
-          </motion.div>
-
-          {/* CUMIN DASHBOARD - Half Width (Position 3) */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="col-span-12 md:col-span-6 group"
-          >
-            <Link to={`/projects/${cumin.id}`}>
-              <motion.div
-                whileHover={{ y: -4 }}
-                className="card flex flex-col overflow-hidden group-hover:border-[#4a9eff]/30 transition-all duration-300 h-full min-h-[500px]"
-              >
-                {/* Project Image */}
-                <div className="relative h-56 overflow-hidden rounded-lg mb-6 bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a]">
-                  <motion.img
-                    whileHover={{ scale: 1.1, filter: "brightness(1.1)" }}
-                    transition={{ duration: 0.5 }}
-                    src={cumin.image}
-                    alt={cumin.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent"></div>
-                </div>
-                
-                {/* Content */}
-                <div className="flex-1 flex flex-col">
-                  <span className="text-[#808080] text-xs uppercase tracking-wide mb-2">{cumin.category}</span>
-                  <h3 className="text-3xl font-bold text-[#e8e8e8] mb-1 group-hover:text-[#4a9eff] transition-colors">
-                    {cumin.title}
-                  </h3>
-                  <p className="text-sm text-[#d4af37] mb-4">{cumin.subtitle}</p>
-                  
-                  <p className="text-[#b0b0b0] mb-6 text-sm leading-relaxed">
-                    {cumin.shortDescription}
-                  </p>
-                  
-                  {/* Highlights */}
-                  <div className="space-y-2 mb-6">
-                    {cumin.keyInsights.map((highlight, idx) => (
-                      <div 
-                        key={idx}
-                        className="flex items-center gap-2 text-xs"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#d4af37]"></span>
-                        <span className="font-mono text-[#d4af37]">{highlight.metric}</span>
-                        <span className="text-[#808080]">— {highlight.description}</span>
-                      </div>
-                    ))}
-                  </div>
-                  
-                  {/* CTAs */}
-                  <div className="flex gap-3 mt-auto">
-                    {cumin.ctas.map((cta, idx) => (
-                      <span
-                        key={idx}
-                        className="text-sm text-[#4a9eff] group-hover:text-[#60b0ff] flex items-center gap-1 transition-colors"
-                      >
-                        {cta.label} <FiArrowRight className="transition-transform group-hover:translate-x-1" />
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            </Link>
-          </motion.div>
+            <span>All repositories</span>
+            <FiArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </a>
         </div>
 
-        {/* Bottom Note */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          viewport={{ once: true }}
-          className="mt-16 text-center"
-        >
-          <p className="text-[#808080] italic">
-            Each project includes architecture diagrams, system design decisions, and what I'd improve.
-          </p>
-        </motion.div>
+        <div className="grid md:grid-cols-2 gap-6">
+          {projects.map((project, index) => (
+            <Motion.article
+              key={project.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              className="surface-card-hover flex flex-col overflow-hidden group"
+            >
+              {/* Visual Preview */}
+              <Link
+                to={`/projects/${project.id}`}
+                className="relative h-52 bg-zinc-950/80 border-b border-white/[0.06] overflow-hidden flex items-center justify-center p-6"
+              >
+                <div
+                  className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(56,189,248,0.08),transparent_70%)] pointer-events-none"
+                  aria-hidden="true"
+                />
+                <img
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  className={`relative z-10 max-h-40 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] ${
+                    project.id === 'chat-to-pdf' || project.id === 'feelings'
+                      ? 'rounded-2xl shadow-2xl'
+                      : 'rounded-lg shadow-xl'
+                  }`}
+                />
+                {project.flagship && (
+                  <span className="absolute top-4 left-4 z-20 px-2.5 py-1 rounded-full text-[11px] font-mono bg-zinc-900/90 text-emerald-300 border border-emerald-500/25">
+                    Shipped · Production
+                  </span>
+                )}
+              </Link>
+
+              {/* Content */}
+              <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                      {project.category || project.subtitle}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl font-semibold text-zinc-100 mb-2">
+                    <Link
+                      to={`/projects/${project.id}`}
+                      className="hover:text-sky-300 transition-colors"
+                    >
+                      {project.title}
+                    </Link>
+                  </h3>
+
+                  <p className="text-sm text-zinc-400 leading-relaxed mb-4">
+                    {project.shortDescription}
+                  </p>
+
+                  {/* Key Metrics */}
+                  {project.keyInsights && (
+                    <div className="grid grid-cols-3 gap-2 mb-4">
+                      {project.keyInsights.slice(0, 3).map((insight) => (
+                        <div
+                          key={insight.description}
+                          className="px-2.5 py-2 rounded-lg bg-white/[0.03] border border-white/[0.05] min-w-0"
+                        >
+                          <div className="font-mono text-xs font-semibold text-zinc-100 tabular-nums truncate">
+                            {insight.metric}
+                          </div>
+                          <div className="text-[11px] leading-tight text-zinc-400 mt-0.5">
+                            {insight.description}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="space-y-4 pt-2 border-t border-white/[0.06]">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.techStack.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-0.5 rounded text-[11px] font-mono bg-white/[0.04] text-zinc-300 border border-white/[0.06]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <Link
+                      to={`/projects/${project.id}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-sky-300 hover:text-sky-200 transition-colors"
+                    >
+                      <span>Case Study</span>
+                      <FiArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+
+                    <div className="flex items-center gap-3">
+                      {project.githubLink && (
+                        <a
+                          href={project.githubLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} GitHub repository`}
+                          className="inline-flex items-center gap-1 text-xs font-mono text-zinc-400 hover:text-zinc-100 transition-colors"
+                        >
+                          <FiGithub className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Code</span>
+                        </a>
+                      )}
+                      {project.liveLink && project.liveLink !== '#' && (
+                        <a
+                          href={project.liveLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-mono text-zinc-300 hover:text-white transition-colors"
+                        >
+                          <span>{project.liveLabel || 'Live'}</span>
+                          <FiArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

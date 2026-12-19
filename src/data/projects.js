@@ -1,13 +1,92 @@
-import feelingsImg from '../assets/images/feelings.png';
+import feelingsIcon from '../assets/images/feelings-icon.png';
+import chat2pdfImg from '../assets/images/chat2pdf.png';
 import cuminImg from '../assets/images/cumin.png';
 import founderImg from '../assets/images/founder.png';
 
 export const projects = [
   {
+    id: 'chat-to-pdf',
+    title: 'Chat to PDF Converter',
+    subtitle: 'WhatsApp Export & Parsing Utility',
+    shortDescription: 'Monetized Flutter utility converting multi-language WhatsApp chat exports with embedded media into clean, printable PDFs.',
+    category: 'Mobile Utility · Team Hazelnut',
+    flagship: true,
+
+    problem: 'WhatsApp chat exports vary wildly across regional date formats, timezones, and Unicode scripts, making it painful to archive or print conversations with media intact.',
+    solution: 'Built a fault-tolerant, locale-aware Regex multi-line parser in Flutter with Android Share Intent deep-linking, embedded image rendering, and RevenueCat dynamic pricing.',
+
+    systemDesign: {
+      approach: 'Streaming multi-line Regex parser paired with an isolate-friendly PDF layout engine and native Android Share Intent entry points.',
+      keyDecisions: [
+        'Designed a locale- and timezone-agnostic Regex state machine to handle 12h/24h formats, multi-line messages, and RTL/CJK/Devanagari scripts',
+        'Integrated Android Share Intent deep-linking so users can export directly from WhatsApp in one tap',
+        'Embedded inline images and attachments cleanly into paginated PDF documents without OOM crashes',
+        'Implemented RevenueCat for dynamic pricing, paywalls, and subscription/one-time unlock management'
+      ],
+      challenges: [
+        'Handling inconsistent WhatsApp export date/time delimiters across iOS, Android, and regional locales',
+        'Rendering all Unicode scripts and emojis reliably inside generated PDFs',
+        'Keeping memory usage flat when processing multi-thousand-line chats with embedded photos'
+      ]
+    },
+
+    architecture: {
+      components: [
+        'Flutter UI - Clean export wizard with preview & customization',
+        'Locale-Aware Chat Parser - Multi-line Regex engine for global date/time formats',
+        'Share Intent Bridge - Direct launch from WhatsApp share sheet',
+        'PDF Generation Engine - Paginated rendering with embedded media & Unicode fonts',
+        'RevenueCat SDK - Dynamic pricing, entitlements, and purchase verification'
+      ]
+    },
+
+    techStack: ['Flutter', 'Dart', 'Regex Parser', 'Share Intent', 'RevenueCat', 'PDF Engine', 'Google Play'],
+
+    performance: {
+      downloads: '7,000+ installs on Google Play',
+      rating: '5.0 ★ (68 reviews)',
+      revenue: '~₹4,000 / month',
+      deployment: 'Google Play Store (Production)'
+    },
+
+    keyInsights: [
+      { metric: '7,000+', description: 'Play Store downloads' },
+      { metric: '5.0 ★', description: '68 user reviews' },
+      { metric: '₹4K/mo', description: 'Recurring revenue' },
+      { metric: 'Global', description: 'All languages & locales' }
+    ],
+
+    improvements: [
+      'Add cloud backup and batch export for legal/enterprise archiving',
+      'Support Telegram and Signal chat export formats',
+      'Ship iOS version via App Store with SwiftUI share extension'
+    ],
+
+    designDecisions: [
+      'One-tap Share Intent workflow directly from WhatsApp',
+      'Customizable PDF themes, date range filters, and sender highlights',
+      '100% on-device parsing for user privacy — chats never leave the phone'
+    ],
+
+    outcome: 'Scaled to 7,000+ downloads with a 5.0★ rating across 68 reviews and ~₹4,000/month in revenue under Team Hazelnut.',
+    liveLink: 'https://play.google.com/store/apps/details?id=com.hazelnut.whatsapp_pdf_converter',
+    liveLabel: 'Google Play',
+    image: chat2pdfImg,
+
+    details: [
+      '7,000+ downloads and 5.0★ rating (68 reviews) on Google Play',
+      'Generates ~₹4,000/month via RevenueCat dynamic pricing',
+      'Complex multi-line Regex parser supporting all languages, characters, and timezones',
+      'Supports embedded images and Share Intent deep-linking from WhatsApp'
+    ]
+  },
+
+  {
     id: 'feelings',
     title: 'Feelings',
     subtitle: 'Real-Time Relationship Platform',
     shortDescription: 'A real-time, offline-first relationship platform built for long-term scale, privacy, and emotional data integrity.',
+    category: 'Mobile & PWA · Team Hazelnut',
     flagship: true,
     
     // Problem & Solution
@@ -51,17 +130,18 @@ export const projects = [
     
     // Performance Metrics
     performance: {
-      startupLatency: '50% reduction via lazy loading',
-      perceivedLatency: '0ms (Optimistic UI)',
-      testingPassRate: '100% (14-day closed testing)',
+      startupLatency: '40% fewer widget rebuilds',
+      perceivedLatency: '0ms (Optimistic UI) · <150ms sync',
+      downloads: '3,000+ downloads on Google Play',
       deployment: 'Google Play Store + Firebase Hosting PWA'
     },
     
     // Key Insights
     keyInsights: [
-      { metric: '50%', description: 'Rebuild reduction' },
-      { metric: '0ms', description: 'Sync latency' },
-      { metric: 'Live', description: 'Play Store release' }
+      { metric: '3,000+', description: 'Play Store downloads' },
+      { metric: '40%', description: 'Rebuild reduction' },
+      { metric: '<150ms', description: 'Firestore sync' },
+      { metric: 'Live', description: 'Play Store & PWA' }
     ],
     ctas: [
       { label: 'Read System Design', action: 'system-design' },
@@ -93,10 +173,11 @@ export const projects = [
       'Atomic account deletion with re-authentication for security'
     ],
     
-    outcome: 'Shipped a production-grade app with 30+ features, passed Google Play Store verification, and deployed as both mobile app and PWA. Operated a live system with real users.',
+    outcome: 'Shipped a production-grade app with 30+ features to 3,000+ users on Google Play and PWA. Currently overhauling the architecture and adding monetization.',
     githubLink: 'https://github.com/abhishek12221732/connect-public',
     liveLink: 'https://play.google.com/store/apps/details?id=com.feelings.app',
-    image: feelingsImg,
+    liveLabel: 'Google Play',
+    image: feelingsIcon,
     
     details: [
       'Hybrid media chat with text, voice (waveforms), and images',
