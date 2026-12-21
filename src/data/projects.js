@@ -174,7 +174,6 @@ export const projects = [
     ],
     
     outcome: 'Shipped a production-grade app with 30+ features to 3,000+ users on Google Play and PWA. Currently overhauling the architecture and adding monetization.',
-    githubLink: 'https://github.com/abhishek12221732/connect-public',
     liveLink: 'https://play.google.com/store/apps/details?id=com.feelings.app',
     liveLabel: 'Google Play',
     image: feelingsIcon,
